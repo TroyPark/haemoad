@@ -60,16 +60,15 @@
         }
 
         .intro-image {
-            background: var(--bg-light);
             border-radius: 16px;
-            padding: 60px;
-            text-align: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
         }
 
-        .intro-image svg {
+        .intro-image img {
             width: 100%;
-            max-width: 400px;
-            height: auto;
+            height: 400px;
+            object-fit: cover;
         }
 
         .vision-mission {
@@ -239,6 +238,10 @@
                 font-size: 28px;
             }
 
+            .intro-image img {
+                height: 280px;
+            }
+
             .equipment-grid {
                 grid-template-columns: 1fr;
             }
@@ -293,15 +296,7 @@
                     <p>품질, 신속성, 전문성 - 이 세 가지 가치를 바탕으로 고객 만족도 98%를 달성하며 업계 최고의 파트너로 인정받고 있습니다.</p>
                 </div>
                 <div class="intro-image">
-                    <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="50" y="50" width="300" height="200" rx="8" fill="#0a2540"/>
-                        <rect x="80" y="80" width="80" height="60" rx="4" fill="#d4af37" opacity="0.3"/>
-                        <rect x="180" y="80" width="80" height="60" rx="4" fill="#d4af37" opacity="0.5"/>
-                        <rect x="280" y="80" width="50" height="60" rx="4" fill="#d4af37"/>
-                        <rect x="80" y="160" width="240" height="60" rx="4" stroke="#d4af37" stroke-width="2" fill="none"/>
-                        <circle cx="200" cy="40" r="25" fill="#d4af37"/>
-                        <path d="M200 25 L210 40 L200 55 L190 40 Z" fill="#0a2540"/>
-                    </svg>
+                    <img src="images/hero-bg.png" alt="해모애드 인쇄 및 패키지">
                 </div>
             </div>
         </div>
