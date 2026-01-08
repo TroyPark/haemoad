@@ -3,26 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="해모애드 - 명함, 브로슈어, 카탈로그, 포스터, 패키지 등 모든 인쇄물을 전문적으로 제작합니다. HP Indigo 디지털 프레스로 빠르고 정확한 인쇄, 무료 디자인 지원, 전국 배송 제공.">
-    <title>해모애드 | 전문 인쇄 서비스</title>
+    <meta name="description" content="해모애드 - 기업 맞춤형 인쇄 및 패키지 전문 업체. 명함, 브로슈어, 카탈로그, 패키지 디자인부터 제작까지 원스톱 솔루션 제공.">
+    <title>해모애드 | 인쇄 및 패키지 전문 기업</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- 헤더 -->
     <header class="header">
         <div class="container">
             <div class="logo">
-                <h1>해모애드</h1>
-                <p class="tagline">Your Print Partner</p>
+                <h1>HAEMOAD</h1>
+                <span class="logo-subtitle">Print & Package Solutions</span>
             </div>
             <nav class="nav">
                 <ul>
                     <li><a href="#home">홈</a></li>
-                    <li><a href="#services">서비스</a></li>
-                    <li><a href="#portfolio">포트폴리오</a></li>
-                    <li><a href="#contact">문의하기</a></li>
+                    <li><a href="#products">제품</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#reviews">고객후기</a></li>
+                    <li><a href="about.html">회사소개</a></li>
                 </ul>
             </nav>
+            <a href="#contact" class="btn-contact-header">견적 문의</a>
             <button class="mobile-menu-btn" aria-label="메뉴">
                 <span></span>
                 <span></span>
@@ -31,382 +36,432 @@
         </div>
     </header>
 
-    <!-- 메인 히어로 섹션 -->
+    <!-- 히어로 섹션 -->
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h2>품질 높은 인쇄물,<br>해모애드에서 시작하세요</h2>
-            <p>명함부터 대형 배너까지, 모든 인쇄 솔루션을 제공합니다</p>
-            <button class="cta-button open-modal-btn">무료 견적 받기</button>
+        <div class="hero-bg-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-label">PROFESSIONAL PRINT & PACKAGE</p>
+                <h2>브랜드 가치를 높이는<br><span class="highlight">프리미엄 인쇄 솔루션</span></h2>
+                <p class="hero-description">명함부터 패키지까지, 25년 경력의 전문가가<br>귀사의 성공을 함께 만듭니다</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-primary">무료 견적 받기</a>
+                    <a href="#products" class="btn-secondary">제품 둘러보기</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>5,000+</strong>
+                        <span>완료 프로젝트</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>98%</strong>
+                        <span>고객 만족도</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>24-48h</strong>
+                        <span>평균 납기</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- 제품 소개 섹션 -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">PRODUCTS</p>
+                <h2 class="section-title">제작 가능한 인쇄물</h2>
+                <p class="section-description">명함부터 패키지까지, 모든 인쇄물 제작이 가능합니다</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- 패키지 제작 -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 12L12 22V42L32 52L52 42V22L32 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M12 22L32 32L52 22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <line x1="32" y1="32" x2="32" y2="52" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>패키지 제작</h3>
+                    <p>제품 가치를 높이는 맞춤형 패키징 솔루션</p>
+                    <ul class="product-features">
+                        <li>종이박스, 쇼핑백, 제품 패키지</li>
+                        <li>골판지, 크라프트, 고급 아트지</li>
+                        <li>구조 설계부터 제작까지 원스톱</li>
+                    </ul>
+                    <a href="#contact" class="product-link">견적 문의 →</a>
+                </div>
+
+                <!-- 책자 & 제본 -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 12H44C46 12 48 14 48 16V48C48 50 46 52 44 52H16V12Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 12V52" stroke="currentColor" stroke-width="2"/>
+                            <line x1="24" y1="22" x2="40" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="24" y1="30" x2="40" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="24" y1="38" x2="36" y2="38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>책자 & 제본</h3>
+                    <p>사보, 매뉴얼, 보고서 등 다양한 제본 방식 지원</p>
+                    <ul class="product-features">
+                        <li>무선제본, 중철제본, 양장제본</li>
+                        <li>10부 소량부터 대량 인쇄</li>
+                        <li>표지/내지 용지 조합 가능</li>
+                    </ul>
+                    <a href="#contact" class="product-link">견적 문의 →</a>
+                </div>
+
+                <!-- 브로슈어 & 카탈로그 -->
+                <div class="product-card featured">
+                    <div class="featured-badge">BEST</div>
+                    <div class="product-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="12" y="8" width="40" height="48" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <line x1="18" y1="16" x2="46" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="18" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="18" y1="32" x2="38" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="32" y1="8" x2="32" y2="56" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <h3>브로슈어 & 카탈로그</h3>
+                    <p>기업 이미지를 효과적으로 전달하는 고급 인쇄물</p>
+                    <ul class="product-features">
+                        <li>무선제본, 중철제본, 스프링제본</li>
+                        <li>8p ~ 200p 다양한 구성</li>
+                        <li>맞춤 사이즈 제작 가능</li>
+                    </ul>
+                    <a href="#contact" class="product-link">견적 문의 →</a>
+                </div>
+
+                <!-- 스티커 & 라벨 -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="32" cy="32" r="12" fill="currentColor" opacity="0.2"/>
+                            <path d="M44 20L52 12M20 44L12 52M44 44L52 52M20 20L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>스티커 & 라벨</h3>
+                    <p>제품 라벨부터 브랜드 스티커까지 정밀 제작</p>
+                    <ul class="product-features">
+                        <li>유포지, 투명, 홀로그램, 크라프트</li>
+                        <li>원형, 타원형, 맞춤 형태 재단</li>
+                        <li>소량 1,000매부터 대량 주문</li>
+                    </ul>
+                    <a href="#contact" class="product-link">견적 문의 →</a>
+                </div>
+
+                <!-- 명함 -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="20" width="48" height="32" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <line x1="14" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="14" y1="34" x2="28" y2="34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="14" y1="40" x2="24" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>명함</h3>
+                    <p>프리미엄 용지와 다양한 후가공으로 차별화된 명함 제작</p>
+                    <ul class="product-features">
+                        <li>스노우지, 랑데뷰, 아르떼, 스타드림</li>
+                        <li>금박, 은박, 형압, 에지컬러링</li>
+                        <li>100매부터 소량 제작 가능</li>
+                    </ul>
+                    <a href="#contact" class="product-link">견적 문의 →</a>
+                </div>
+
+                <!-- 포스터 & 배너 -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="14" y="10" width="36" height="44" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <rect x="20" y="16" width="24" height="16" fill="currentColor" opacity="0.2"/>
+                            <line x1="20" y1="38" x2="44" y2="38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="20" y1="44" x2="38" y2="44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>포스터 & 배너</h3>
+                    <p>대형 출력부터 실내외 광고물까지 완벽 제작</p>
+                    <ul class="product-features">
+                        <li>A3, A2, A1, A0 대형 사이즈</li>
+                        <li>X배너, 롤배너, 현수막</li>
+                        <li>실사출력, 고해상도 인쇄</li>
+                    </ul>
+                    <a href="#contact" class="product-link">견적 문의 →</a>
+                </div>
+            </div>
+
+            <div class="products-notice">
+                <p>💡 위에 없는 인쇄물도 모두 제작 가능합니다. 무엇이든 문의해 주세요!</p>
+            </div>
+        </div>
     </section>
 
     <!-- 왜 해모애드인가 -->
-    <section class="why-us">
+    <section id="why-us" class="why-us">
         <div class="container">
-            <h2 class="section-title">왜 해모애드를 선택해야 할까요?</h2>
-            <div class="why-us-grid">
-                <div class="why-card">
-                    <div class="why-icon">⚡</div>
+            <div class="section-header light">
+                <p class="section-label">WHY HAEMOAD</p>
+                <h2 class="section-title">차별화된 경쟁력</h2>
+                <p class="section-description">25년 경력의 전문성으로 최상의 결과를 보장합니다</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-number">01</div>
+                    <h3>최신 인쇄 장비</h3>
+                    <p>HP Indigo 디지털 프레스와 하이델베르그 옵셋 인쇄기로 최고 품질의 색상 재현력을 자랑합니다.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">02</div>
                     <h3>빠른 납기</h3>
-                    <p>최첨단 디지털 인쇄 장비로 단납기 대응이 가능합니다. 급한 인쇄물도 24~48시간 내 제작 가능합니다.</p>
+                    <p>24-48시간 급행 제작 시스템으로 긴급 주문도 완벽하게 대응합니다.</p>
                 </div>
-                <div class="why-card">
-                    <div class="why-icon">🎯</div>
-                    <h3>프리미엄 품질</h3>
-                    <p>HP Indigo 디지털 프레스와 최신 옵셋 인쇄기로 선명하고 정확한 색상 재현을 보장합니다.</p>
+                <div class="why-item">
+                    <div class="why-number">03</div>
+                    <h3>전문 디자인 지원</h3>
+                    <p>인하우스 디자인팀이 브랜드 아이덴티티를 살린 맞춤 디자인을 무료로 제공합니다.</p>
                 </div>
-                <div class="why-card">
-                    <div class="why-icon">💰</div>
-                    <h3>합리적 가격</h3>
-                    <p>1매부터 대량까지, 수량에 관계없이 경쟁력 있는 가격을 제공합니다. 소량 주문도 환영합니다.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">🌱</div>
-                    <h3>친환경 인쇄</h3>
-                    <p>FSC 인증 용지와 친환경 잉크를 사용하여 환경을 생각하는 지속 가능한 인쇄를 실현합니다.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">🎨</div>
-                    <h3>무료 디자인 지원</h3>
-                    <p>디자인이 없으신가요? 전문 디자이너가 무료로 시안을 제작해드립니다.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">🚚</div>
-                    <h3>전국 배송</h3>
-                    <p>서울 및 수도권 당일 배송, 전국 어디든 안전하고 신속하게 배송해드립니다.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 서비스 소개 -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title">전문 인쇄 서비스</h2>
-            <p class="section-subtitle">다양한 인쇄물을 최고 품질로 제작해드립니다</p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">📇</div>
-                    <h3>명함 인쇄</h3>
-                    <p>고급스러운 명함으로 첫인상을 남기세요. 다양한 용지와 후가공 옵션을 제공합니다.</p>
-                    <ul class="service-details">
-                        <li><strong>용지:</strong> 스노우지, 랑데뷰, 아르떼, 스타드림 등</li>
-                        <li><strong>후가공:</strong> 코팅, 박, 형압, 에지 컬러링</li>
-                        <li><strong>사이즈:</strong> 90×50mm (표준), 85×55mm, 맞춤 제작 가능</li>
-                        <li><strong>수량:</strong> 100매부터 ~ 대량 주문 가능</li>
-                        <li><strong>납기:</strong> 2~3일 (급행 1일 가능)</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📄</div>
-                    <h3>카탈로그 & 브로슈어</h3>
-                    <p>제품과 서비스를 효과적으로 소개하는 전문 카탈로그 제작. 기업 브로슈어, 제품 카탈로그, 홍보물까지.</p>
-                    <ul class="service-details">
-                        <li><strong>제본:</strong> 무선제본, 중철제본, 스프링 제본</li>
-                        <li><strong>용지:</strong> 아트지, 스노우지, 모조지 100g~250g</li>
-                        <li><strong>사이즈:</strong> A4, A5, B5, 210×210mm 등</li>
-                        <li><strong>페이지:</strong> 8페이지부터 수백 페이지까지</li>
-                        <li><strong>후가공:</strong> 코팅, 박, 귀도리, 미싱 등</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🎨</div>
-                    <h3>포스터 & 배너</h3>
-                    <p>눈길을 사로잡는 대형 인쇄물로 브랜드를 알리세요. 실내외 포스터, X배너, 롤배너 제작.</p>
-                    <ul class="service-details">
-                        <li><strong>종류:</strong> 포스터, X배너, 롤배너, 현수막</li>
-                        <li><strong>인쇄:</strong> 디지털 프린팅, 실사 출력</li>
-                        <li><strong>사이즈:</strong> A3, A2, A1, A0 및 대형 맞춤 사이즈</li>
-                        <li><strong>재질:</strong> 포토용지, 패브릭, PVC, 합지</li>
-                        <li><strong>마감:</strong> 코팅, 재단, 타공, 거치대 포함</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📦</div>
-                    <h3>패키지 디자인</h3>
-                    <p>제품 가치를 높이는 맞춤형 패키징 솔루션. 쇼핑백, 박스, 라벨까지 토털 패키징 서비스.</p>
-                    <ul class="service-details">
-                        <li><strong>종류:</strong> 쇼핑백, 종이박스, 제품 패키지</li>
-                        <li><strong>용지:</strong> 아트지, 크라프트지, 골판지 등</li>
-                        <li><strong>후가공:</strong> 코팅, 박, 형압, 에폭시, 리본</li>
-                        <li><strong>디자인:</strong> 맞춤 구조 설계 및 디자인 제작</li>
-                        <li><strong>수량:</strong> 소량 제작부터 대량 생산까지</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">🏷️</div>
-                    <h3>스티커 & 라벨</h3>
-                    <p>다양한 크기와 재질의 스티커 제작. 제품 라벨, 홍보 스티커, 포장 스티커 전문.</p>
-                    <ul class="service-details">
-                        <li><strong>재질:</strong> 유포지, 모조지, 투명, 홀로그램, 크라프트</li>
-                        <li><strong>인쇄:</strong> 디지털, 실크 인쇄</li>
-                        <li><strong>재단:</strong> 원형, 타원형, 사각형, 맞춤 형태</li>
-                        <li><strong>후가공:</strong> 코팅, 도무송, 형압, 박</li>
-                        <li><strong>용도:</strong> 제품 라벨, 브랜드 스티커, 포장 스티커</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">📚</div>
-                    <h3>책자 & 제본</h3>
-                    <p>무선제본, 중철제본 등 다양한 제본 방식 지원. 사보, 교재, 매뉴얼, 보고서 제작.</p>
-                    <ul class="service-details">
-                        <li><strong>제본:</strong> 무선제본, 중철제본, 스프링, 양장제본</li>
-                        <li><strong>용지:</strong> 아트지, 모조지, 스노우지 80g~250g</li>
-                        <li><strong>사이즈:</strong> A4, A5, B5, 국판, 신국판 등</li>
-                        <li><strong>페이지:</strong> 8페이지부터 수백 페이지까지</li>
-                        <li><strong>부수:</strong> 10부 소량부터 대량 인쇄까지</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 작업 프로세스 -->
-    <section class="process">
-        <div class="container">
-            <h2 class="section-title">간편한 주문 프로세스</h2>
-            <p class="section-subtitle">4단계로 완성되는 전문 인쇄물</p>
-            <div class="process-steps">
-                <div class="process-step">
-                    <div class="step-number">1</div>
-                    <h3>견적 문의</h3>
-                    <p>온라인 견적 또는 전화 상담으로 원하시는 인쇄물에 대해 문의해주세요.</p>
-                </div>
-                <div class="process-arrow">→</div>
-                <div class="process-step">
-                    <div class="step-number">2</div>
-                    <h3>디자인 확인</h3>
-                    <p>디자인 파일을 보내주시거나, 무료 디자인 지원 서비스를 이용하세요.</p>
-                </div>
-                <div class="process-arrow">→</div>
-                <div class="process-step">
-                    <div class="step-number">3</div>
-                    <h3>인쇄 제작</h3>
-                    <p>최신 인쇄 장비로 정확하고 빠르게 제작합니다. 실시간 진행 상황을 안내해드립니다.</p>
-                </div>
-                <div class="process-arrow">→</div>
-                <div class="process-step">
-                    <div class="step-number">4</div>
-                    <h3>배송 완료</h3>
-                    <p>철저한 품질 검수 후 안전하게 포장하여 배송해드립니다.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 포트폴리오 갤러리 -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h2 class="section-title">포트폴리오</h2>
-            <p class="section-subtitle">고객사와 함께한 프로젝트 사례를 소개합니다</p>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <img src="images/portfolio-business-card.png" alt="명함 인쇄 샘플">
-                    <div class="portfolio-overlay">
-                        <h3>IT 스타트업 명함</h3>
-                        <p class="portfolio-client">클라이언트: 테크솔루션즈</p>
-                        <p class="portfolio-desc">스타드림 용지에 금박 처리로 고급스러움을 강조한 명함. 에지 컬러링으로 차별화된 디자인 구현.</p>
-                        <p class="portfolio-spec">재질: 스타드림 250g | 후가공: 금박, 에지컬러링 | 수량: 500매</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio-brochure.png" alt="브로슈어 샘플">
-                    <div class="portfolio-overlay">
-                        <h3>기업 홍보 브로슈어</h3>
-                        <p class="portfolio-client">클라이언트: 글로벌코퍼레이션</p>
-                        <p class="portfolio-desc">24페이지 무선제본 브로슈어. 아트지 표지와 스노우지 내지로 차별화된 질감 표현.</p>
-                        <p class="portfolio-spec">사이즈: A4 | 페이지: 24p | 제본: 무선제본 | 수량: 3,000부</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio-poster.png" alt="포스터 샘플">
-                    <div class="portfolio-overlay">
-                        <h3>전시회 대형 포스터</h3>
-                        <p class="portfolio-client">클라이언트: 아트갤러리</p>
-                        <p class="portfolio-desc">A0 사이즈 대형 포스터. 선명한 색감과 디테일 재현으로 작품의 느낌을 그대로 전달.</p>
-                        <p class="portfolio-spec">사이즈: A0 (841×1189mm) | 재질: 포토용지 | 마감: 무광 코팅</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio-package.png" alt="패키지 샘플">
-                    <div class="portfolio-overlay">
-                        <h3>프리미엄 제품 패키지</h3>
-                        <p class="portfolio-client">클라이언트: 뷰티브랜드</p>
-                        <p class="portfolio-desc">맞춤 설계된 종이박스와 쇼핑백 세트. 은박과 형압 처리로 럭셔리 브랜드 이미지 완성.</p>
-                        <p class="portfolio-spec">패키지 박스 + 쇼핑백 | 후가공: 은박, 형압, 코팅 | 수량: 1,000세트</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio-sticker.png" alt="스티커 샘플">
-                    <div class="portfolio-overlay">
-                        <h3>브랜드 스티커 세트</h3>
-                        <p class="portfolio-client">클라이언트: 카페 체인</p>
-                        <p class="portfolio-desc">다양한 사이즈의 브랜드 스티커. 투명 유포지로 제작하여 어떤 배경에도 자연스럽게 부착.</p>
-                        <p class="portfolio-spec">재질: 투명 유포지 | 사이즈: 5종 혼합 | 수량: 10,000매</p>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <img src="images/portfolio-catalog.png" alt="카탈로그 샘플">
-                    <div class="portfolio-overlay">
-                        <h3>제품 카탈로그</h3>
-                        <p class="portfolio-client">클라이언트: 인테리어 기업</p>
-                        <p class="portfolio-desc">120페이지 대용량 카탈로그. 실사에 가까운 색상 재현으로 제품의 질감과 컬러를 정확히 표현.</p>
-                        <p class="portfolio-spec">사이즈: 210×210mm | 페이지: 120p | 용지: 아트지 150g | 수량: 5,000부</p>
-                    </div>
+                <div class="why-item">
+                    <div class="why-number">04</div>
+                    <h3>합리적인 가격</h3>
+                    <p>소량부터 대량까지 수량에 관계없이 경쟁력 있는 가격으로 견적을 제시합니다.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 고객 후기 -->
-    <section class="testimonials">
+    <section id="reviews" class="reviews">
         <div class="container">
-            <h2 class="section-title">고객 후기</h2>
-            <p class="section-subtitle">해모애드와 함께한 고객들의 생생한 후기</p>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"급하게 명함이 필요했는데 하루 만에 받았어요. 품질도 정말 만족스럽고, 무엇보다 직원분들이 친절하게 상담해주셔서 좋았습니다. 다음에도 꼭 이용할게요!"</p>
-                    <div class="testimonial-author">
-                        <strong>김민준</strong>
-                        <span>IT 스타트업 대표</span>
+            <div class="section-header">
+                <p class="section-label">TESTIMONIALS</p>
+                <h2 class="section-title">고객 후기</h2>
+                <p class="section-description">해모애드와 함께한 기업들의 생생한 경험담</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"스타트업 홍보를 위한 브로슈어 1,000부를 제작했습니다. 디자인 제안부터 인쇄 품질까지 모든 과정이 완벽했고, 특히 색감이 정말 선명하게 나와서 만족스러웠습니다. 투자 미팅에서 좋은 반응을 얻었습니다."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <strong>김태현 대표</strong>
+                            <span>테크노베이션 | IT 스타트업</span>
+                        </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"회사 브로슈어를 제작했는데, 디자인부터 인쇄까지 전 과정을 세심하게 관리해주셨어요. 특히 색감 재현이 정말 뛰어나서 사진이 생생하게 나왔습니다."</p>
-                    <div class="testimonial-author">
-                        <strong>박서연</strong>
-                        <span>마케팅 매니저</span>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"화장품 패키지 제작을 의뢰했는데, 처음부터 끝까지 세심하게 관리해주셨습니다. 박스 구조 설계부터 금박 작업까지 완벽했고, 덕분에 브랜드 가치가 한층 높아진 느낌입니다. 리오더 예정입니다."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <strong>박서연 팀장</strong>
+                            <span>뷰티랩 코리아 | 화장품 브랜드</span>
+                        </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"소량 주문도 받아주셔서 감사했어요. 가격도 합리적이고 품질도 대형 인쇄소 못지않습니다. 이제 인쇄는 여기만 이용합니다."</p>
-                    <div class="testimonial-author">
-                        <strong>이지훈</strong>
-                        <span>카페 사장</span>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"전시회 포스터와 배너를 급하게 준비해야 했는데, 48시간 만에 완벽하게 제작해주셨습니다. 품질도 훌륭하고 배송도 안전하게 잘 도착했습니다. 다음에도 꼭 이용하겠습니다."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <strong>최민수 실장</strong>
+                            <span>한국전시기획 | 전시 기획사</span>
+                        </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"전시회 포스터를 A0 사이즈로 제작했는데, 디테일 하나하나가 선명하게 나와서 정말 만족합니다. 배송도 빠르고 포장도 안전하게 잘 되어 있었어요."</p>
-                    <div class="testimonial-author">
-                        <strong>최수진</strong>
-                        <span>갤러리 큐레이터</span>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"회사 창립 20주년 기념 책자 제작을 맡겼습니다. 200페이지가 넘는 분량이었지만 제본 품질이 정말 우수했고, 컬러 매칭도 완벽했습니다. 전문성이 느껴지는 업체입니다."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <strong>정우진 부장</strong>
+                            <span>글로벌테크 | 제조업</span>
+                        </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"제품 패키지를 처음 제작하는데 걱정이 많았는데, 전문가답게 조언해주시고 샘플도 여러 번 만들어주셨어요. 덕분에 브랜드 이미지에 딱 맞는 패키지를 완성했습니다."</p>
-                    <div class="testimonial-author">
-                        <strong>정하은</strong>
-                        <span>화장품 브랜드 운영</span>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"카페 오픈을 위해 명함, 메뉴판, 스티커를 한 번에 주문했습니다. 통일된 디자인 톤으로 제작해주셔서 브랜딩이 확실하게 됐어요. 가격도 합리적이고 품질도 만족스럽습니다!"</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <strong>이지은 대표</strong>
+                            <span>몽블랑카페 | 카페</span>
+                        </div>
                     </div>
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">"회사 카탈로그를 맡겼는데, 견적부터 제작, 배송까지 모든 과정이 너무 순조로웠습니다. 특히 제작 진행 상황을 실시간으로 알려주셔서 안심이 됐어요."</p>
-                    <div class="testimonial-author">
-                        <strong>강동욱</strong>
-                        <span>제조업체 팀장</span>
+
+                <div class="review-card">
+                    <div class="review-rating">★★★★★</div>
+                    <p class="review-text">"부동산 회사 명함 5,000매를 제작했는데, 에지 컬러링과 금박 처리가 정말 고급스럽게 나왔습니다. 거래처에서 명함 어디서 만들었냐고 물어볼 정도로 반응이 좋습니다."</p>
+                    <div class="review-author">
+                        <div class="author-info">
+                            <strong>강동욱 이사</strong>
+                            <span>프라임부동산 | 부동산</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 연락처 CTA 섹션 -->
-    <section id="contact" class="contact-cta">
+    <!-- 문의하기 섹션 -->
+    <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">견적이 필요하신가요?</h2>
-            <p class="section-subtitle">인쇄 요청 사항을 남겨주시면 빠르게 연락드리겠습니다</p>
-            <button class="cta-button open-modal-btn" id="openQuoteModal">견적 요청하기</button>
+            <div class="section-header">
+                <p class="section-label">CONTACT</p>
+                <h2 class="section-title">지금 바로 시작하세요</h2>
+                <p class="section-description">전문 상담사가 귀사에 최적화된 인쇄 솔루션을 제안합니다</p>
+            </div>
+
+            <div class="contact-methods-grid">
+                <div class="contact-method">
+                    <div class="method-icon">📞</div>
+                    <div class="method-info">
+                        <strong>전화 문의</strong>
+                        <a href="tel:02-0000-0000">02-0000-0000</a>
+                        <span>평일 09:00 - 18:00</span>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="method-icon">📧</div>
+                    <div class="method-info">
+                        <strong>이메일 문의</strong>
+                        <a href="mailto:info@haemoad.com">info@haemoad.com</a>
+                        <span>24시간 접수 가능</span>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="method-icon">🏢</div>
+                    <div class="method-info">
+                        <strong>방문 상담</strong>
+                        <span>서울시 강남구 테헤란로</span>
+                        <span>사전 예약 필수</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-cta">
+                <button class="btn-quote-modal" id="openQuoteModal">
+                    <span>견적 요청하기</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 10H15M15 10L10 5M15 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </section>
 
     <!-- 견적 요청 모달 -->
-    <div id="quoteModal" class="modal">
-        <div class="modal-overlay"></div>
+    <div class="modal" id="quoteModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
         <div class="modal-content">
-            <button class="modal-close" id="closeModal">&times;</button>
-            <h2 class="modal-title">견적 요청</h2>
-            <p class="modal-subtitle">상세한 내용을 작성해주시면 빠르게 견적을 보내드립니다</p>
-
+            <button class="modal-close" id="closeModal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="modal-header">
+                <h3>견적 요청하기</h3>
+                <p>상세한 정보를 입력해주시면 빠르게 견적을 보내드립니다</p>
+            </div>
             <form class="contact-form" id="contactForm">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="name">이름 *</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="company">회사/단체명</label>
-                        <input type="text" id="company" name="company">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="phone">연락처 *</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">이메일</label>
-                        <input type="email" id="email" name="email" placeholder="example@email.com">
-                    </div>
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="이름*" required>
                 </div>
                 <div class="form-group">
-                    <label for="printType">인쇄물 종류</label>
-                    <select id="printType" name="printType">
-                        <option value="">선택해주세요</option>
+                    <input type="text" id="company" name="company" placeholder="회사명">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" name="phone" placeholder="연락처*" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="이메일">
+                </div>
+                <div class="form-group">
+                    <select id="productType" name="productType">
+                        <option value="">제품 종류 선택</option>
+                        <option value="패키지">패키지 제작</option>
+                        <option value="책자/제본">책자 & 제본</option>
+                        <option value="브로슈어/카탈로그">브로슈어 & 카탈로그</option>
+                        <option value="스티커/라벨">스티커 & 라벨</option>
                         <option value="명함">명함</option>
-                        <option value="브로슈어">브로슈어/카탈로그</option>
-                        <option value="포스터">포스터/배너</option>
-                        <option value="패키지">패키지</option>
-                        <option value="스티커">스티커/라벨</option>
-                        <option value="책자">책자/제본</option>
+                        <option value="포스터/배너">포스터 & 배너</option>
                         <option value="기타">기타</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="message">인쇄 요청 내용 *</label>
-                    <textarea id="message" name="message" rows="6" required placeholder="수량, 사이즈, 용지 종류, 납기일 등 상세한 요청사항을 작성해주세요"></textarea>
+                    <textarea id="message" name="message" rows="5" placeholder="상세 내용 (수량, 사이즈, 용지 종류, 납기 등)*" required></textarea>
                 </div>
-                <div class="form-group checkbox-group">
+                <div class="form-group checkbox">
                     <label>
                         <input type="checkbox" id="privacy" name="privacy" required>
                         개인정보 수집 및 이용에 동의합니다
                     </label>
                 </div>
-                <button type="submit" class="submit-button">견적 요청하기</button>
+                <button type="submit" class="btn-submit">견적 요청하기</button>
                 <div id="formMessage" class="form-message"></div>
             </form>
         </div>
     </div>
 
+    <!-- 플로팅 전화 버튼 -->
+    <a href="tel:02-0000-0000" class="floating-call-btn" aria-label="전화 문의">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.01 15.38C18.78 15.38 17.59 15.18 16.48 14.82C16.13 14.7 15.74 14.79 15.47 15.06L13.9 17.03C11.07 15.68 8.42 13.13 7.01 10.2L8.96 8.54C9.23 8.26 9.31 7.87 9.2 7.52C8.83 6.41 8.64 5.22 8.64 3.99C8.64 3.45 8.19 3 7.65 3H4.19C3.65 3 3 3.24 3 3.99C3 13.28 10.73 21 20.01 21C20.72 21 21 20.37 21 19.82V16.37C21 15.83 20.55 15.38 20.01 15.38Z" fill="white"/>
+        </svg>
+        <span class="floating-call-text">전화 상담</span>
+    </a>
+
     <!-- 푸터 -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>해모애드</h3>
-                    <p>전문 인쇄 서비스로 고객의 비즈니스를 지원합니다</p>
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h3>HAEMOAD</h3>
+                    <p>인쇄 및 패키지 전문 기업</p>
+                    <p class="footer-slogan">브랜드 가치를 높이는 프리미엄 솔루션</p>
                 </div>
-                <div class="footer-section">
-                    <h4>연락처</h4>
-                    <p>📞 전화: 02-0000-0000</p>
-                    <p>📧 이메일: info@haemoad.com</p>
-                    <p>🏢 주소: 서울시 강남구</p>
+                <div class="footer-col">
+                    <h4>빠른 링크</h4>
+                    <ul>
+                        <li><a href="#products">제품 소개</a></li>
+                        <li><a href="#why-us">Why Us</a></li>
+                        <li><a href="#reviews">고객 후기</a></li>
+                        <li><a href="about.html">회사 소개</a></li>
+                    </ul>
                 </div>
-                <div class="footer-section">
-                    <h4>영업시간</h4>
-                    <p>월-금: 09:00 - 18:00</p>
-                    <p>토요일: 09:00 - 15:00</p>
-                    <p>일요일/공휴일: 휴무</p>
+                <div class="footer-col">
+                    <h4>고객 지원</h4>
+                    <ul>
+                        <li><a href="#contact" class="open-quote-modal">견적 문의</a></li>
+                        <li><a href="tel:02-0000-0000">전화: 02-0000-0000</a></li>
+                        <li><a href="mailto:info@haemoad.com">이메일: info@haemoad.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>영업 시간</h4>
+                    <ul>
+                        <li>평일: 09:00 - 18:00</li>
+                        <li>토요일: 09:00 - 15:00</li>
+                        <li>일요일/공휴일: 휴무</li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 해모애드. All rights reserved.</p>
+                <p>&copy; 2025 HAEMOAD. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
