@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="해모애드 회사 소개 - 25년 경력의 인쇄 및 패키지 전문 기업. 최신 장비와 전문 인력으로 최고의 품질을 제공합니다.">
+    <title>회사 소개 | 해모애드</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 추가 About 페이지 스타일 */
+        .about-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-navy) 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-intro {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .intro-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary-navy);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .intro-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .intro-image {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .intro-image svg {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+
+        .vision-mission {
+            background: var(--bg-light);
+            padding: 100px 0;
+        }
+
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .vm-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 48px;
+        }
+
+        .vm-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-navy);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .vm-icon svg {
+            width: 48px;
+            height: 48px;
+            color: var(--accent-gold);
+        }
+
+        .vm-card h3 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-navy);
+            margin-bottom: 16px;
+        }
+
+        .vm-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .equipment {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .equipment-item {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .equipment-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-gold);
+        }
+
+        .equipment-item h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 12px;
+        }
+
+        .equipment-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .timeline {
+            background: var(--bg-light);
+            padding: 100px 0;
+        }
+
+        .timeline-items {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-items::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 48px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 3px solid var(--bg-light);
+        }
+
+        .timeline-year {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .intro-wrapper,
+            .vm-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .intro-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 36px;
+            }
+
+            .intro-text h2,
+            .vm-card h3 {
+                font-size: 28px;
+            }
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>HAEMOAD</h1>
+                    <span class="logo-subtitle">Print & Package Solutions</span>
+                </a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">홈</a></li>
+                    <li><a href="index.html#products">제품</a></li>
+                    <li><a href="index.html#why-us">Why Us</a></li>
+                    <li><a href="index.html#reviews">고객후기</a></li>
+                    <li><a href="about.html">회사소개</a></li>
+                </ul>
+            </nav>
+            <a href="index.html#contact" class="btn-contact-header">견적 문의</a>
+            <button class="mobile-menu-btn" aria-label="메뉴">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>회사 소개</h1>
+            <p>25년 경력의 전문성과 최신 기술로<br>고객의 성공을 함께 만들어갑니다</p>
+        </div>
+    </section>
+
+    <!-- 회사 소개 -->
+    <section class="about-intro">
+        <div class="container">
+            <div class="intro-wrapper">
+                <div class="intro-text">
+                    <h2>인쇄 및 패키지 전문 기업<br>해모애드</h2>
+                    <p>2000년 설립 이래, 해모애드는 대한민국 인쇄 및 패키지 산업을 선도하는 전문 기업으로 성장해왔습니다.</p>
+                    <p>명함부터 대형 카탈로그, 프리미엄 패키지까지, 다양한 인쇄 솔루션을 제공하며 5,000개 이상의 기업과 함께 성공적인 프로젝트를 완수했습니다.</p>
+                    <p>최신 HP Indigo 디지털 프레스와 하이델베르그 옵셋 인쇄기를 보유하고 있으며, 전문 디자인팀과 생산팀이 고객의 브랜드 가치를 높이는 최상의 인쇄물을 제작합니다.</p>
+                    <p>품질, 신속성, 전문성 - 이 세 가지 가치를 바탕으로 고객 만족도 98%를 달성하며 업계 최고의 파트너로 인정받고 있습니다.</p>
+                </div>
+                <div class="intro-image">
+                    <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="50" y="50" width="300" height="200" rx="8" fill="#0a2540"/>
+                        <rect x="80" y="80" width="80" height="60" rx="4" fill="#d4af37" opacity="0.3"/>
+                        <rect x="180" y="80" width="80" height="60" rx="4" fill="#d4af37" opacity="0.5"/>
+                        <rect x="280" y="80" width="50" height="60" rx="4" fill="#d4af37"/>
+                        <rect x="80" y="160" width="240" height="60" rx="4" stroke="#d4af37" stroke-width="2" fill="none"/>
+                        <circle cx="200" cy="40" r="25" fill="#d4af37"/>
+                        <path d="M200 25 L210 40 L200 55 L190 40 Z" fill="#0a2540"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 비전 & 미션 -->
+    <section class="vision-mission">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">VISION & MISSION</p>
+                <h2 class="section-title">우리의 비전과 미션</h2>
+            </div>
+
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 8L8 20L32 32L56 20L32 8Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M8 28L32 40L56 28" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M8 36L32 48L56 36" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Vision</h3>
+                    <p>대한민국을 넘어 글로벌 시장에서 인정받는 프리미엄 인쇄 및 패키지 솔루션 기업이 되겠습니다. 혁신적인 기술과 창의적인 디자인으로 고객의 브랜드 가치를 극대화하며, 지속 가능한 친환경 인쇄 문화를 선도합니다.</p>
+                </div>
+
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="3"/>
+                            <path d="M32 12V32L44 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Mission</h3>
+                    <p>최고 품질의 인쇄물과 패키지를 적시에 제공하여 고객의 비즈니스 성공에 기여합니다. 전문 인력과 최신 장비, 체계적인 프로세스로 고객의 기대를 뛰어넘는 결과물을 만들며, 투명하고 합리적인 가격 정책으로 신뢰를 쌓아갑니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 보유 장비 -->
+    <section class="equipment">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">EQUIPMENT</p>
+                <h2 class="section-title">보유 장비</h2>
+                <p class="section-description">최신 인쇄 및 후가공 장비로 최상의 품질을 보장합니다</p>
+            </div>
+
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <h4>HP Indigo 7900</h4>
+                    <p>디지털 프레스<br>고품질 디지털 인쇄<br>소량 다품종 대응</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>Heidelberg Speedmaster</h4>
+                    <p>옵셋 인쇄기<br>대량 인쇄 최적화<br>정확한 색상 재현</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>Horizon BQ-470</h4>
+                    <p>무선제본기<br>전문 책자 제작<br>고속 자동화 시스템</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>MGI JETvarnish</h4>
+                    <p>디지털 코팅기<br>UV 코팅 및 박 처리<br>프리미엄 후가공</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>Polar Cutter</h4>
+                    <p>재단기<br>정밀 재단 작업<br>다양한 사이즈 대응</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>EFI VUTEk</h4>
+                    <p>대형 출력기<br>배너/포스터 제작<br>고해상도 실사 출력</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연혁 -->
+    <section class="timeline">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">HISTORY</p>
+                <h2 class="section-title">연혁</h2>
+                <p class="section-description">해모애드의 성장 과정을 소개합니다</p>
+            </div>
+
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h4>친환경 인쇄 인증 획득</h4>
+                        <p>FSC 인증 및 친환경 인쇄 공정 도입. 지속 가능한 인쇄 문화 선도.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <h4>누적 거래처 5,000개 돌파</h4>
+                        <p>국내 주요 대기업 및 중소기업과의 지속적인 파트너십 구축.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-content">
+                        <h4>디지털 프레스 증설</h4>
+                        <p>HP Indigo 7900 도입으로 디지털 인쇄 역량 대폭 강화.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h4>패키지 사업부 신설</h4>
+                        <p>맞춤형 패키지 제작 서비스 시작. 종합 인쇄 기업으로 도약.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-content">
+                        <h4>본사 이전 및 공장 확장</h4>
+                        <p>생산 시설 확대로 대량 주문 대응 능력 향상.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2000</div>
+                    <div class="timeline-content">
+                        <h4>해모애드 설립</h4>
+                        <p>인쇄 전문 기업으로 출발. 명함 및 소형 인쇄물 중심 사업 시작.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="contact">
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h2 style="font-size: 36px; font-weight: 900; color: var(--primary-navy); margin-bottom: 16px;">함께 성공을 만들어가겠습니다</h2>
+                <p style="font-size: 18px; color: var(--text-secondary); margin-bottom: 32px;">25년 경력의 전문가가 귀사의 파트너가 되어드립니다</p>
+                <a href="index.html#contact" class="btn-primary">견적 문의하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h3>HAEMOAD</h3>
+                    <p>인쇄 및 패키지 전문 기업</p>
+                    <p class="footer-slogan">브랜드 가치를 높이는 프리미엄 솔루션</p>
+                </div>
+                <div class="footer-col">
+                    <h4>빠른 링크</h4>
+                    <ul>
+                        <li><a href="index.html#products">제품 소개</a></li>
+                        <li><a href="index.html#why-us">Why Us</a></li>
+                        <li><a href="index.html#reviews">고객 후기</a></li>
+                        <li><a href="about.html">회사 소개</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>고객 지원</h4>
+                    <ul>
+                        <li><a href="index.html#contact">견적 문의</a></li>
+                        <li><a href="tel:02-0000-0000">전화: 02-0000-0000</a></li>
+                        <li><a href="mailto:info@haemoad.com">이메일: info@haemoad.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>영업 시간</h4>
+                    <ul>
+                        <li>평일: 09:00 - 18:00</li>
+                        <li>토요일: 09:00 - 15:00</li>
+                        <li>일요일/공휴일: 휴무</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HAEMOAD. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
