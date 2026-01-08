@@ -1,38 +1,48 @@
-// DOM 로드 완료 후 실행
+// 전문적인 인쇄 및 패키지 사이트 JavaScript
 document.addEventListener('DOMContentLoaded', function() {
 
     // 모달 관련 요소
     const modal = document.getElementById('quoteModal');
-    const openModalBtns = document.querySelectorAll('.open-modal-btn');
+    const openModalBtn = document.getElementById('openQuoteModal');
     const closeModalBtn = document.getElementById('closeModal');
-    const modalOverlay = document.querySelector('.modal-overlay');
+    const modalOverlay = document.getElementById('modalOverlay');
 
-    // 모달 열기
+    // 모든 "견적 문의" 버튼들 가져오기
+    const allQuoteBtns = document.querySelectorAll('a[href="#contact"]');
+
+    // 모달 열기 함수
     function openModal() {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden'; // 스크롤 방지
+        if (modal) {
+            modal.classList.add('active');
+            document.body.classList.add('modal-open');
+        }
     }
 
-    // 모달 닫기
-    function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = ''; // 스크롤 복원
+    // 모달 열기 (메인 버튼)
+    if (openModalBtn) {
+        openModalBtn.addEventListener('click', openModal);
     }
 
-    // 모달 열기 버튼들에 이벤트 리스너 추가
-    openModalBtns.forEach(btn => {
+    // 모든 견적 문의 링크를 모달 열기로 변경
+    allQuoteBtns.forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             openModal();
         });
     });
 
-    // 모달 닫기 버튼
+    // 모달 닫기
+    function closeModal() {
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+    }
+
     if (closeModalBtn) {
         closeModalBtn.addEventListener('click', closeModal);
     }
 
-    // 오버레이 클릭 시 모달 닫기
     if (modalOverlay) {
         modalOverlay.addEventListener('click', closeModal);
     }
@@ -44,14 +54,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // 스무스 스크롤 (네비게이션 링크만)
-    const navLinks = document.querySelectorAll('.nav a');
-
-    navLinks.forEach(link => {
+    // 스무스 스크롤 (모달 제외)
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
-
-            if (href.startsWith('#')) {
+            // #contact 링크는 이미 위에서 처리했으므로 제외
+            if (href.startsWith('#') && href.length > 1 && href !== '#contact') {
                 e.preventDefault();
                 const targetId = href.substring(1);
                 const targetSection = document.getElementById(targetId);
@@ -65,17 +74,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-
-    // 모바일 메뉴 토글
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('.nav');
-
-    if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', function() {
-            nav.classList.toggle('active');
-            this.classList.toggle('active');
-        });
-    }
 
     // 폼 제출 처리
     const contactForm = document.getElementById('contactForm');
@@ -91,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 company: document.getElementById('company').value,
                 phone: document.getElementById('phone').value,
                 email: document.getElementById('email').value,
-                printType: document.getElementById('printType').value,
+                productType: document.getElementById('productType').value,
                 message: document.getElementById('message').value,
                 privacy: document.getElementById('privacy').checked
             };
@@ -107,14 +105,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            // 전화번호 형식 검증 (선택적)
+            // 전화번호 형식 검증
             const phonePattern = /^[0-9-]+$/;
             if (!phonePattern.test(formData.phone)) {
                 showMessage('올바른 전화번호 형식을 입력해주세요.', 'error');
                 return;
             }
 
-            // 이메일 형식 검증 (이메일이 입력된 경우에만)
+            // 이메일 형식 검증 (이메일이 입력된 경우)
             if (formData.email) {
                 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!emailPattern.test(formData.email)) {
@@ -123,39 +121,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
 
-            // 실제 서버로 전송하는 코드 (현재는 콘솔에 출력)
-            console.log('견적 요청 데이터:', formData);
-
-            // 여기에 실제 서버 전송 로직을 추가할 수 있습니다
-            // 예: fetch('/api/contact', { method: 'POST', body: JSON.stringify(formData) })
-
-            // 성공 메시지 표시
+            // 성공 메시지
             showMessage('견적 요청이 성공적으로 전송되었습니다! 빠른 시일 내에 연락드리겠습니다.', 'success');
 
-            // 로컬 스토리지에 저장 (임시 방편)
+            // 로컬 스토리지에 저장
             saveToLocalStorage(formData);
 
-            // 2초 후 폼 리셋 및 모달 닫기
+            // 폼 리셋 및 모달 닫기
             setTimeout(() => {
                 contactForm.reset();
-                closeModal();
+                formMessage.style.display = 'none';
+                if (modal && modal.classList.contains('active')) {
+                    closeModal();
+                }
             }, 2000);
         });
     }
 
     // 메시지 표시 함수
     function showMessage(message, type) {
-        formMessage.textContent = message;
-        formMessage.className = 'form-message ' + type;
-        formMessage.style.display = 'block';
-
-        // 5초 후 메시지 자동 숨김
-        setTimeout(() => {
-            formMessage.style.display = 'none';
-        }, 5000);
+        if (formMessage) {
+            formMessage.textContent = message;
+            formMessage.className = 'form-message ' + type;
+            formMessage.style.display = 'block';
+        }
     }
 
-    // 로컬 스토리지에 저장 (백엔드가 없을 때 임시로 사용)
+    // 로컬 스토리지에 저장
     function saveToLocalStorage(data) {
         try {
             const timestamp = new Date().toISOString();
@@ -164,87 +156,71 @@ document.addEventListener('DOMContentLoaded', function() {
                 timestamp: timestamp
             };
 
-            // 기존 데이터 가져오기
             let contacts = JSON.parse(localStorage.getItem('haemoadContacts') || '[]');
-
-            // 새 데이터 추가
             contacts.push(contactData);
-
-            // 저장
             localStorage.setItem('haemoadContacts', JSON.stringify(contacts));
 
-            console.log('연락처가 로컬 스토리지에 저장되었습니다.');
-            console.log('저장된 전체 연락처:', contacts);
+            console.log('견적 요청이 저장되었습니다:', contactData);
         } catch (error) {
-            console.error('로컬 스토리지 저장 실패:', error);
+            console.error('저장 실패:', error);
         }
     }
 
-    // 스크롤 시 헤더 그림자 효과
+    // 헤더 스크롤 효과
     const header = document.querySelector('.header');
+    let lastScroll = 0;
 
     window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
         } else {
-            header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-        }
-    });
-
-    // 포트폴리오 아이템 클릭 시 효과 (선택적)
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-    portfolioItems.forEach(item => {
-        item.addEventListener('click', function() {
-            const title = this.querySelector('.portfolio-overlay h3').textContent;
-            console.log('클릭된 포트폴리오:', title);
-            // 여기에 모달 창을 띄우거나 상세 페이지로 이동하는 로직 추가 가능
-        });
-    });
-
-    // 반응형 네비게이션 스타일 추가
-    if (window.innerWidth <= 768) {
-        const navUl = document.querySelector('.nav ul');
-        if (navUl) {
-            navUl.style.cssText = `
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: white;
-                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-                display: none;
-                padding: 1rem 0;
-            `;
+            header.style.boxShadow = 'none';
         }
 
-        // 모바일 메뉴 활성화 시 네비게이션 표시
-        if (mobileMenuBtn) {
-            mobileMenuBtn.addEventListener('click', function() {
-                if (navUl) {
-                    if (navUl.style.display === 'flex') {
-                        navUl.style.display = 'none';
-                    } else {
-                        navUl.style.display = 'flex';
-                    }
+        lastScroll = currentScroll;
+    });
+
+    // 모바일 메뉴 토글
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const nav = document.querySelector('.nav');
+
+    if (mobileMenuBtn && nav) {
+        mobileMenuBtn.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            this.classList.toggle('active');
+
+            // 모바일에서 네비게이션 표시/숨김
+            if (window.innerWidth <= 768) {
+                if (nav.style.display === 'block') {
+                    nav.style.display = 'none';
+                } else {
+                    nav.style.display = 'block';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '100%';
+                    nav.style.left = '0';
+                    nav.style.right = '0';
+                    nav.style.background = 'white';
+                    nav.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+                    nav.style.padding = '20px';
                 }
-            });
-        }
+            }
+        });
 
-        // 메뉴 항목 클릭 시 모바일 메뉴 닫기
-        const mobileNavLinks = document.querySelectorAll('.nav a');
-        mobileNavLinks.forEach(link => {
+        // 네비게이션 링크 클릭 시 모바일 메뉴 닫기
+        const navLinks = nav.querySelectorAll('a');
+        navLinks.forEach(link => {
             link.addEventListener('click', function() {
-                if (navUl && window.innerWidth <= 768) {
-                    navUl.style.display = 'none';
+                if (window.innerWidth <= 768) {
+                    nav.style.display = 'none';
                     mobileMenuBtn.classList.remove('active');
                 }
             });
         });
     }
 
-    // 페이지 로드 시 애니메이션 효과 (선택적)
+    // 스크롤 애니메이션 (Intersection Observer)
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -260,16 +236,16 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
 
     // 애니메이션 대상 요소들
-    const animatedElements = document.querySelectorAll('.service-card, .portfolio-item');
+    const animatedElements = document.querySelectorAll('.product-card, .review-card, .why-item');
     animatedElements.forEach(el => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s, transform 0.6s';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(el);
     });
 });
 
-// 로컬 스토리지에서 연락처 데이터 조회하는 유틸리티 함수
+// 저장된 견적 요청 조회 함수
 function getStoredContacts() {
     try {
         const contacts = JSON.parse(localStorage.getItem('haemoadContacts') || '[]');
@@ -281,4 +257,4 @@ function getStoredContacts() {
     }
 }
 
-// 콘솔에서 저장된 연락처 확인: getStoredContacts()
+// 콘솔에서 확인: getStoredContacts()
